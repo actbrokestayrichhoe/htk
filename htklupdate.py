@@ -1,4 +1,4 @@
 import os
 print "UPDATING..."
-os.system("cd")
-os.system('cd /root/ && rm -fr htk-lite && git clone https://github.com/unkn0wnh4ckr/htk-lite && echo "[UPDATED]:  Restart Your Terminal"')
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+os.system('git pull && echo "[UPDATED]:  Restart Your Terminal"')

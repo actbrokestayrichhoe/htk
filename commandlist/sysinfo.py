@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -22,6 +22,7 @@
 import os
 import sys
 import random
+import socket
 lred = '\033[91m'
 lblue = '\033[94m'
 lgreen = '\033[92m'

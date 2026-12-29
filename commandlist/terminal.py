@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -38,6 +38,6 @@ randomcolor = random.choice(colorlist)
 banner3list = [red, blue, green, purple]
 
 def terminal():
-	os.system("gnome-terminal")
+	os.system("gnome-terminal || x-terminal-emulator || konsole || xterm")
 
 terminal()

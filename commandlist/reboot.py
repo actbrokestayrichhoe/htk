@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -39,6 +39,7 @@ banner3list = [red, blue, green, purple]
 
 def reboot():
 	python = sys.executable
-	os.execl(python, python, * sys.argv)
-	curdir = os.getcwd()
+	htkl = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'htkl.py')
+	os.chdir(os.path.dirname(htkl))
+	os.execl(python, python, htkl, '--quickrun')
 reboot()

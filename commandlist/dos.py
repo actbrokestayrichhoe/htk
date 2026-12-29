@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -39,6 +39,19 @@ orange = '\033[33m'
 colorlist = [red, blue, green, yellow, lblue, purple, cyan, lred, lgreen, orange]
 randomcolor = random.choice(colorlist)
 banner3list = [red, blue, green, purple]
+
+from datetime import datetime
+now = datetime.now()
+hour = now.hour
+minute = now.minute
+day = now.day
+month = now.month
+year = now.year
+N = '\033[0m'
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+Gb = random._urandom(20000)
+bytes = random._urandom(20000)
+Kb = random._urandom(20000)
 
 def dos():
 	print """

@@ -24,7 +24,7 @@ class Browser(object):
         self.is_attempted = False
 
     def br(self):
-        header = browser_data['header']
+        header = dict(browser_data['header'])
         header['user-agent'] = choice(user_agents)
 
         session = Session()
@@ -74,7 +74,7 @@ class Browser(object):
             if response['message'] == 'checkpoint_required':
                 return response_codes['succeed']
 
-            if response['status'] == 'fail':
+            if response.get('status') == 'fail':
                 return response_codes['locked']
 
         if 'errors' in response:

@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -164,8 +164,7 @@ def mainbanner9():
 
 def mainbanner():
 	import random
-	for x in range(10):
-	  num = random.randint(1,9)
+	num = random.randint(1,9)
 	if num == 1:
 		mainbanner1()
 	if num == 2:

@@ -58,12 +58,16 @@ class Engine(object):
                 return
 
             if self.bruter.password_manager.session.exists:
+                resp = None
                 try:
                     resp = self.get_user_resp()
                 except:
                     self.is_alive = False
 
-                if resp and self.is_alive:
+                if not self.is_alive:
+                    return
+
+                if resp:
                     if resp.strip().lower() == 'y':
                         self.bruter.password_manager.resume = True
 

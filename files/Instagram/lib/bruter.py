@@ -42,7 +42,7 @@ class Bruter(object):
     def browser_manager(self):
         while self.is_alive:
 
-            for browser in self.browsers:
+            for browser in self.browsers[:]:
 
                 if not self.is_alive:
                     break
@@ -74,12 +74,11 @@ class Bruter(object):
                             browser.close()
 
     def remove_browser(self, browser):
-        if browser in self.browsers:
-            with self.lock:
-                self.browsers.pop(self.browsers.index(browser))
-                self.active_passwords.pop(
-                    self.active_passwords.index(browser.password)
-                )
+        with self.lock:
+            if browser in self.browsers:
+                self.browsers.remove(browser)
+                if browser.password in self.active_passwords:
+                    self.active_passwords.remove(browser.password)
 
     def attack(self):
         proxy = None
@@ -156,7 +155,7 @@ class Bruter(object):
                 sleep(1.5)
                 continue
 
-            for browser in self.browsers:
+            for browser in self.browsers[:]:
 
                 self.display.stats(
                     browser.password, self.password_manager.attempts, len(self.browsers))

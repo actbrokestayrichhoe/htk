@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -36,9 +36,10 @@ orange = '\033[33m'
 colorlist = [red, blue, green, yellow, lblue, purple, cyan, lred, lgreen, orange]
 randomcolor = random.choice(colorlist)
 banner3list = [red, blue, green, purple]
+Y = yellow
 
 def wordlist():
 	os.system("cd wordlists && cupp -i")
-	print Y+"wordlist saved to /root/htk-lite/wordlists \033[0m"
+	print Y+"wordlist saved to the wordlists directory \033[0m"
 
 wordlist()

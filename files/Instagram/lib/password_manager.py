@@ -51,9 +51,11 @@ class PasswordManager(object):
         with open(self.passlist_path, 'rb') as f:
 
             for data in f:
-                lines += 1
                 chunk = sha256(data).hexdigest().encode()
                 fingerprint = sha256(fingerprint + chunk).hexdigest().encode()
+
+                if data.replace(b'\n', b'').replace(b'\r', b'').replace(b'\t', b''):
+                    lines += 1
 
         self.fingerprint = fingerprint
         self.session = Session(self.fingerprint)
@@ -68,6 +70,12 @@ class PasswordManager(object):
                 if not self.is_alive:
                     break
 
+                password = password.replace('\n', '').replace(
+                    '\r', '').replace('\t', '')
+
+                if not password:
+                    continue
+
                 if self.resume:
                     self.attempts, self.passlist = self.session.read()
 
@@ -76,9 +84,6 @@ class PasswordManager(object):
                         continue
                     else:
                         self.resume = False
-
-                password = password.replace('\n', '').replace(
-                    '\r', '').replace('\t', '')
 
                 if self.list_size < self.max_passwords:
                     self.list_add(password)

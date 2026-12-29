@@ -21,10 +21,12 @@ def get_proxies():
     with open(proxy_list, 'rt', encoding='utf-8') as proxies_file:
 
         for line in proxies_file:
+            line = line.strip()
+
             if not line:
                 continue
 
-            ip, port = line.replace('\r', '').split(':')
+            ip, port = line.split(':')
 
             port = int(port)
             proxy = {'ip': ip, 'port': port}

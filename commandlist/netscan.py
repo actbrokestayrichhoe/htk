@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -39,6 +39,7 @@ orange = '\033[33m'
 colorlist = [red, blue, green, yellow, lblue, purple, cyan, lred, lgreen, orange]
 randomcolor = random.choice(colorlist)
 banner3list = [red, blue, green, purple]
+Y = yellow
 
 def netscan():
 	print """
@@ -64,7 +65,7 @@ go back: go back to main menu
 				print Y+"! SCAN RESULTS SAVED IN /root/ DIRECTORY !\033[0m"
 			if j == "n":
 				os.system("airodump-ng " + m)
-			os.system("airmon-ng stop " + i)
+			os.system("airmon-ng stop " + m)
 		if choice == "go back":
 			os.system("")
 	except:

@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -22,6 +22,8 @@
 import os
 import sys
 import random
+import socket
+import requests
 lred = '\033[91m'
 lblue = '\033[94m'
 lgreen = '\033[92m'
@@ -36,6 +38,8 @@ orange = '\033[33m'
 colorlist = [red, blue, green, yellow, lblue, purple, cyan, lred, lgreen, orange]
 randomcolor = random.choice(colorlist)
 banner3list = [red, blue, green, purple]
+G = lgreen
+N = '\033[0m'
 
 def infoscan():
 	try:
@@ -43,9 +47,8 @@ def infoscan():
 		port = raw_input("\033[1mPort:\033[0m ")
 		print "\033[93m! HTTP OR HTTPS !\033[0m\n"
 		ht = raw_input("[https/http]: ")
-		if ht == "http":
-			targetht = 'http://'
-		if ht == "https":
+		targetht = 'http://'
+		if ht.strip().lower() == "https":
 			targetht = 'https://'
 		print "\033[31m-----\033[33m-----\033[93m-----\033[32m-----\033[1;36m-----\033[94m-----\033[95m-----\033[31m-----\033[33m-----\033[93m-----\033[32m-----\033[1;36m-----\033[94m-----\033[95m-----\033[0m\n"
 		os.system("curl {0}".format(target))
@@ -59,11 +62,11 @@ def infoscan():
 		print "\n"
 		request = requests.get(targetht + target)
 		http = request.status_code
-		if http == 200:
+		if http < 400:
 			print("\nServer: [\033[32monline\033[0m]")
 		else:
 			print("\nServer: [\033[31moffline\033[0m]")
-			exit()
+			return
 		print "\n"
 		whois = requests.get("https://api.hackertarget.com/whois/?q=" + target).content.decode("UTF-8")
 		print(whois)

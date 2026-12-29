@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -53,14 +53,30 @@ def helpbanner():
 ║   \033[90m     ░  ░  ░   ░  ░    ░  ░  \033[0m                          ║
 ║                                                          ║
 ║══════════════════════════════════════════════════════════║
-║             Commands: [\033[32m{0}\033[0m]    Banners: [\033[31m6\033[0m]                ║  
+║             Commands: [\033[32m{0}\033[0m]    Banners: [\033[31m9\033[0m]                ║  
 ║══════════════════════════════════════════════════════════════════════════════════════╗
 ║ ?        | this menu                                                                 ║
 ║ exit     | exit htkl                                                                 ║
+║ reboot   | reboot htkl                                                               ║
 ║ clear    | clears screen                                                             ║
 ║ banner   | shows a banner                                                            ║
+║ command  | run a terminal command                                                    ║
+║ terminal | open another terminal                                                     ║
+║ sysinfo  | gather information about your device                                      ║
 ║ infoscan | gather information on a host [for a more specific scan type infoscan -o]  ║
 ║ dos      | run Denial-Of-Service attacks                                             ║
+║ payload  | Make a msf payload                                                        ║
+║ password | crack social media, service and wifi passwords                            ║
+║ monitor  | turn monitor mode on and off [monitor on | monitor off]                   ║
+║ anon     | make yourself anonymous [anon on | anon off]                               ║
+║ netscan  | gather information about your network                                     ║
+║ verscan  | scan for a service version on a host                                      ║
+║ wordlist | make wordlists                                                            ║
+║ arpspoof | ARP Spoofing                                                              ║
+║ traff    | show internet traffic                                                     ║
+║ hashid   | find out what type of hash a hash is                                      ║
+║ aserver  | start a apache server                                                     ║
+║ dnsspoof | DNS Spoofing  [to dns spoof subnet type dnsspoof --all]                   ║
 ║                                                                                      ║
 ║                                                                                      ║
 ║                                      \033[5m@tuf_unkn0wn\033[0m                                    ║

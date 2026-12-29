@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -22,6 +22,8 @@
 import os
 import sys
 import random
+import socket
+import requests
 lred = '\033[91m'
 lblue = '\033[94m'
 lgreen = '\033[92m'
@@ -87,7 +89,10 @@ go back: go back to main menu
 	j = False
 	while not j:
 		try:
-			option, target = raw_input("\033[1mScan:\033[0m ").split()
+			line = raw_input("\033[1mScan:\033[0m ")
+			if line.strip().lower() in ("go back", "back", "go", "q"):
+				break
+			option, target = line.split()
 			if option == "1":
 				os.system("nmap {0}".format(target))
 			if option == "2":
@@ -104,13 +109,12 @@ go back: go back to main menu
 				""".format(target, ip)
 			if option == "6":
 				ht = raw_input("\033[1mHTTP or HTTPS:\033[0m ")
-				if ht == "https":
+				targetht = "http://"
+				if ht.strip().lower() == "https":
 					targetht = "https://"
-				if ht == "http":
-					targetht = "http://"
 				request = requests.get(targetht + target)
 				http = request.status_code
-				if http == 200:
+				if http < 400:
 					print("\nServer: [\033[32monline\033[0m]")
 				else:
 					print("\nServer: [\033[31moffline\033[0m]")
@@ -158,19 +162,17 @@ go back: go back to main menu
 					os.system(a)
 			if option == "19":
 				ht = raw_input("HTTP or HTTPS: ")
-				if ht == "https":
+				targetht = "http://"
+				if ht.strip().lower() == "https":
 					targetht = "https://"
-				if ht == "http":
-					targetht = "http://"
 				a = 'dirb {0}{1}/'.format(targetht,target)
 				os.system(a)
 			if option == "20":
 				port = raw_input("\033[1mPort:\033[0m ")
 				os.system("nikto -h {0} -p {1}".format(target,port))
-			if target == "back":
-				break
-		except:
+		except (KeyboardInterrupt, EOFError):
 			print "\n"
 			break
-	j = True
+		except:
+			print "\033[91mError: invalid input or target not available\033[0m\n"
 specscan()

